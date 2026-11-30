@@ -1,1 +1,419 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plano de Ações — Controle e Tratativas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#EEF0EA;--surface:#FFFFFF;--surface-soft:#F6F7F3;--ink:#1E2A24;--ink-soft:#5B665F;--ink-faint:#8B948D;--line:#DCE1D8;--line-strong:#C4CBC0;--accent:#2F6F4E;--accent-dark:#234F38;--accent-bg:#E3EFE6;--amber:#A5690C;--amber-bg:#FBEDD7;--amber-line:#E8C98C;--green:#2F6F4E;--green-bg:#E3EFE6;--green-line:#A9CBB6;--red:#A03A28;--red-bg:#F7E5DF;--red-line:#E3AB99;--radius-s:4px;--radius-m:8px;--shadow-card:0 1px 2px rgba(30,42,36,.06),0 1px 1px rgba(30,42,36,.04)}
+  *{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans',sans-serif;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-family:'Fraunces',serif;font-weight:600;margin:0;letter-spacing:-.01em}button{font-family:inherit}:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .shell{max-width:1280px;margin:0 auto;padding:0 28px 64px}
+  header.top{padding:34px 0 22px;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:18px;border-bottom:1px solid var(--line-strong);margin-bottom:26px}
+  .brand .kicker{font-size:12.5px;color:var(--accent);font-weight:600;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}.brand h1{font-size:30px;color:var(--ink)}.brand p{margin:6px 0 0;color:var(--ink-soft);font-size:14px;max-width:480px}
+  nav.tabs{display:flex;gap:4px;background:var(--surface-soft);padding:4px;border-radius:var(--radius-m);border:1px solid var(--line)}nav.tabs button{border:none;background:transparent;padding:9px 18px;border-radius:6px;font-size:14px;font-weight:600;color:var(--ink-soft);cursor:pointer;transition:background .15s ease,color .15s ease}nav.tabs button.active{background:var(--ink);color:#fff}nav.tabs button:not(.active):hover{background:#fff;color:var(--ink)}
+  .view{display:none}.view.active{display:block}
+  .toolbar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}.search-box{position:relative;flex:1;min-width:220px;max-width:360px}.search-box input{width:100%;padding:9px 12px 9px 34px;border:1px solid var(--line-strong);border-radius:var(--radius-s);background:var(--surface);font-size:14px;color:var(--ink)}.search-box svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--ink-faint)}
+  .btn{display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border-radius:var(--radius-s);border:1px solid transparent;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap;transition:transform .08s ease,background .15s ease,border-color .15s ease}.btn:active{transform:translateY(1px)}.btn-primary{background:var(--accent);color:#fff}.btn-primary:hover{background:var(--accent-dark)}.btn-ghost{background:var(--surface);color:var(--ink);border-color:var(--line-strong)}.btn-ghost:hover{border-color:var(--ink-soft)}.btn-text{background:none;color:var(--ink-soft);border:none;padding:6px 8px;font-weight:600}.btn-text:hover{color:var(--ink)}.btn-danger{background:var(--red-bg);color:var(--red);border-color:var(--red-line)}.btn-danger:hover{background:var(--red-line)}.btn-sm{padding:5px 10px;font-size:12.5px}
+  .table-wrap{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-m);overflow-x:auto;box-shadow:var(--shadow-card)}table{width:100%;border-collapse:collapse;min-width:900px}thead th{text-align:left;font-size:11.5px;font-weight:600;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.05em;padding:12px 14px;background:var(--surface-soft);border-bottom:1px solid var(--line);white-space:nowrap}tbody td{padding:13px 14px;border-bottom:1px solid var(--line);font-size:13.8px;vertical-align:top}tbody tr:last-child td{border-bottom:none}tbody tr:hover{background:#FAFBF8}tbody tr.is-overdue{box-shadow:inset 3px 0 0 var(--red)}
+  .id-badge{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;color:var(--ink-soft);background:var(--surface-soft);border:1px solid var(--line);padding:2px 7px;border-radius:4px;display:inline-block}.titulo-cell{font-weight:600;color:var(--ink);max-width:200px}.desc-cell{color:var(--ink-soft);max-width:260px}.comment-cell{color:var(--ink-soft);max-width:200px;font-style:italic}.muted{color:var(--ink-faint)}.actions-cell{display:flex;gap:6px;white-space:nowrap}
+  .pill{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:600;border:1px solid transparent;white-space:nowrap}.pill::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}.pill.andamento{background:var(--amber-bg);color:var(--amber);border-color:var(--amber-line)}.pill.concluido{background:var(--green-bg);color:var(--green);border-color:var(--green-line)}.pill-sub{font-size:11px;color:var(--red);font-weight:600;margin-top:3px;display:block}
+  .empty-state{padding:64px 20px;text-align:center;color:var(--ink-soft)}.empty-state h3{font-size:18px;margin-bottom:6px;color:var(--ink)}
+  .filter-bar{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-m);padding:16px 18px;display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end;margin-bottom:22px;box-shadow:var(--shadow-card)}.field-group{display:flex;flex-direction:column;gap:5px}.field-group label{font-size:11.5px;font-weight:600;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.04em}.field-group select,.field-group input{padding:8px 10px;border:1px solid var(--line-strong);border-radius:var(--radius-s);font-size:13.5px;color:var(--ink);background:var(--surface);min-width:160px}
+  .kpi-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:26px}@media(max-width:1050px){.kpi-grid{grid-template-columns:repeat(2,1fr)}}.kpi-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-m);padding:18px 18px 16px;cursor:pointer;text-align:left;box-shadow:var(--shadow-card);transition:border-color .15s ease,transform .1s ease;display:flex;flex-direction:column;gap:2px;position:relative}.kpi-card:hover{border-color:var(--line-strong);transform:translateY(-1px)}.kpi-card.selected{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}.kpi-card .kpi-label{font-size:12px;font-weight:600;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.04em}.kpi-card .kpi-value{font-family:'Fraunces',serif;font-size:34px;font-weight:600;color:var(--ink);margin-top:4px}.kpi-card .kpi-sub{font-size:12.5px;color:var(--ink-faint);margin-top:2px}.kpi-card.tone-total .kpi-value{color:var(--ink)}.kpi-card.tone-andamento .kpi-value{color:var(--amber)}.kpi-card.tone-concluidas .kpi-value{color:var(--green)}.kpi-card.tone-atraso .kpi-value{color:var(--red)}.kpi-card.tone-prazo .kpi-value{color:var(--accent)}
+  .section-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px}.section-heading h2{font-size:18px}.section-heading .hint{font-size:12.5px;color:var(--ink-faint)}.breakdown{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;margin-bottom:26px}@media(max-width:900px){.breakdown{grid-template-columns:1fr}}.breakdown-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-m);padding:16px 18px;box-shadow:var(--shadow-card)}.breakdown-card h3{font-size:14.5px;margin-bottom:12px}.bar-row{display:flex;align-items:center;gap:10px;margin-bottom:10px}.bar-row:last-child{margin-bottom:0}.bar-row .bar-label{width:120px;font-size:13px;color:var(--ink-soft);flex-shrink:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bar-track{flex:1;height:8px;background:var(--surface-soft);border-radius:4px;overflow:hidden}.bar-fill{height:100%;background:var(--accent);border-radius:4px}.bar-count{width:34px;text-align:right;font-size:12.5px;font-weight:600;color:var(--ink-soft);font-family:'IBM Plex Mono',monospace}
+  .overlay{display:none;position:fixed;inset:0;background:rgba(20,26,22,.45);align-items:flex-start;justify-content:center;padding:44px 16px;z-index:50;overflow-y:auto}.overlay.active{display:flex}.modal{background:var(--surface);border-radius:var(--radius-m);width:100%;max-width:620px;box-shadow:0 20px 60px rgba(20,26,22,.25);border:1px solid var(--line)}.modal-head{padding:20px 24px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.modal-head h2{font-size:19px}.modal-close{background:none;border:none;cursor:pointer;color:var(--ink-soft);font-size:20px;line-height:1;padding:4px}.modal-close:hover{color:var(--ink)}.modal-body{padding:22px 24px;display:grid;grid-template-columns:1fr 1fr;gap:16px}.modal-body .full{grid-column:1/-1}.field label{display:block;font-size:12.5px;font-weight:600;color:var(--ink-soft);margin-bottom:6px}.field input,.field select,.field textarea{width:100%;padding:9px 11px;border:1px solid var(--line-strong);border-radius:var(--radius-s);font-size:14px;color:var(--ink);font-family:inherit;background:var(--surface)}.field textarea{resize:vertical;min-height:60px}.modal-foot{padding:16px 24px 22px;display:flex;justify-content:flex-end;gap:10px;border-top:1px solid var(--line)}.status-toggle{display:flex;gap:8px}.status-toggle label{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:9px 8px;border:1px solid var(--line-strong);border-radius:var(--radius-s);font-size:13px;font-weight:600;color:var(--ink-soft);cursor:pointer}.status-toggle input{width:auto;margin:0}.status-toggle input:checked+span{color:inherit}.status-toggle label:has(input:checked){border-color:var(--accent);background:var(--accent-bg);color:var(--accent-dark)}
+  .footer-note{margin-top:30px;font-size:12.5px;color:var(--ink-faint);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}.footer-note a{color:var(--ink-soft)}#importFile{display:none}
+  /* Autenticação: elementos adicionais, sem alterar a identidade visual */
+  .auth-panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-m);padding:24px;max-width:460px;margin:30px auto;box-shadow:var(--shadow-card)}.auth-panel h2{font-size:21px;margin-bottom:6px}.auth-panel p{color:var(--ink-soft);font-size:13.5px;margin:0 0 18px}.auth-panel .field{margin-bottom:14px}.auth-panel .field input{width:100%;padding:10px 11px;border:1px solid var(--line-strong);border-radius:var(--radius-s);font-size:14px}.auth-message{font-size:13px;color:var(--red);min-height:20px;margin:8px 0}.auth-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.toolbar-right{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.user-label{font-size:12.5px;color:var(--ink-soft)}.app-message{padding:12px 14px;margin-bottom:14px;border:1px solid var(--line);border-radius:var(--radius-s);background:var(--surface);color:var(--ink-soft);font-size:13px}.hidden{display:none!important}
+  @media(max-width:650px){.shell{padding:0 14px 40px}header.top{padding-top:24px}.brand h1{font-size:26px}nav.tabs{width:100%}nav.tabs button{flex:1;padding:9px 10px}.modal-body{grid-template-columns:1fr}.modal-body .full{grid-column:auto}.overlay{padding:16px 10px}.filter-bar{padding:13px}.field-group{width:100%}.field-group select,.field-group input{width:100%}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="top">
+    <div class="brand">
+      <div class="kicker">Gerência SMA</div>
+      <h1>Plano de Ações</h1>
+      <p>Controle e tratativa das ações abertas — do registro ao fechamento no prazo.</p>
+    </div>
+    <nav class="tabs">
+      <button class="active" data-tab="lancamento">Lançamento</button>
+      <button data-tab="indicadores">Indicadores</button>
+    </nav>
+  </header>
 
+  <!-- ===================== LANÇAMENTO ===================== -->
+  <section class="view active" id="view-lancamento">
+    <div class="auth-panel" id="authPanel">
+      <h2>Acesso administrativo</h2>
+      <p>Entre com seu e-mail e senha para cadastrar, editar e gerenciar ações.</p>
+      <form id="loginForm">
+        <div class="field"><label for="loginEmail">E-mail</label><input type="email" id="loginEmail" autocomplete="username" required placeholder="seu@email.com"></div>
+        <div class="field"><label for="loginPassword">Senha</label><input type="password" id="loginPassword" autocomplete="current-password" required placeholder="Sua senha"></div>
+        <div class="auth-message" id="loginMessage" role="alert"></div>
+        <div class="auth-actions"><button class="btn btn-primary" type="submit" id="loginButton">Entrar</button><span class="user-label">Acesso restrito ao administrador</span></div>
+      </form>
+    </div>
+
+    <div id="adminContent" class="hidden">
+      <div class="toolbar">
+        <div class="search-box">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+          <input type="text" id="searchInput" placeholder="Buscar por identificação, descrição ou responsável…">
+        </div>
+        <div class="toolbar-right">
+          <span class="user-label" id="signedInUser"></span>
+          <button class="btn btn-ghost btn-sm" id="btnLogout">Sair</button>
+          <button class="btn btn-primary" id="btnNewAction"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>Nova ação</button>
+        </div>
+      </div>
+      <div id="launchMessage" class="app-message hidden" role="status"></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>ID</th><th>Identificação da ação</th><th>Início</th><th>Descrição</th><th>Responsável</th><th>Prazo</th><th>Conclusão</th><th>Status</th><th>Comentário</th><th></th></tr></thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+        <div class="empty-state" id="emptyState" style="display:none;"><h3>Nenhuma ação encontrada</h3><p>Ajuste a busca ou cadastre uma nova ação.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== INDICADORES ===================== -->
+  <section class="view" id="view-indicadores">
+    <div id="indicatorMessage" class="app-message hidden" role="status"></div>
+    <div class="filter-bar">
+      <div class="field-group"><label>Responsável</label><select id="filterResponsavel"><option value="">Todos</option></select></div>
+      <div class="field-group"><label>Status</label><select id="filterStatus"><option value="">Todos</option><option value="Em andamento">Em andamento</option><option value="Concluído">Concluído</option></select></div>
+      <div class="field-group"><label>Início a partir de</label><input type="date" id="filterInicio"></div>
+      <div class="field-group"><label>Prazo até</label><input type="date" id="filterPrazo"></div>
+      <button class="btn btn-ghost btn-sm" id="btnClearFilters" style="height:37px;">Limpar filtros</button>
+    </div>
+    <div class="kpi-grid">
+      <button class="kpi-card tone-total" data-kpi="total"><span class="kpi-label">Total de ações</span><span class="kpi-value" id="kpiTotal">0</span><span class="kpi-sub">no recorte atual</span></button>
+      <button class="kpi-card tone-andamento" data-kpi="andamento"><span class="kpi-label">Em andamento</span><span class="kpi-value" id="kpiAndamento">0</span><span class="kpi-sub" id="kpiAndamentoPct">0% do total</span></button>
+      <button class="kpi-card tone-concluidas" data-kpi="concluidas"><span class="kpi-label">Concluídas</span><span class="kpi-value" id="kpiConcluidas">0</span><span class="kpi-sub" id="kpiConcluidasPct">0% do total</span></button>
+      <button class="kpi-card tone-atraso" data-kpi="atraso"><span class="kpi-label">Em atraso</span><span class="kpi-value" id="kpiAtraso">0</span><span class="kpi-sub" id="kpiAtrasoPct">0% do total</span></button>
+      <button class="kpi-card tone-prazo" data-kpi="prazo"><span class="kpi-label">Concluídas no prazo</span><span class="kpi-value" id="kpiPrazo">0</span><span class="kpi-sub" id="kpiPrazoPct">0% do total</span></button>
+    </div>
+    <div class="breakdown">
+      <div class="breakdown-card"><h3>Ações por responsável</h3><div id="breakdownResp"></div></div>
+      <div class="breakdown-card"><h3>Distribuição por status</h3><div id="breakdownStatus"></div></div>
+    </div>
+    <div class="section-heading"><h2>Ações no recorte selecionado</h2><span class="hint" id="filterHint">clique em um indicador acima para filtrar a lista</span></div>
+    <div class="table-wrap">
+      <table><thead><tr><th>ID</th><th>Identificação da ação</th><th>Responsável</th><th>Prazo</th><th>Conclusão</th><th>Status</th></tr></thead><tbody id="kpiTableBody"></tbody></table>
+      <div class="empty-state" id="kpiEmptyState" style="display:none;"><h3>Nenhuma ação neste recorte</h3><p>Experimente ajustar os filtros ou limpar a seleção.</p></div>
+    </div>
+  </section>
+
+  <div class="footer-note">
+    <span id="footerStatus">Indicadores disponíveis para consulta pública. Os dados são atualizados a partir do banco de dados.</span>
+    <span id="adminDataTools" class="hidden"><button class="btn-text" id="btnExport">Exportar dados (.json)</button> · <button class="btn-text" id="btnImport">Importar dados (.json)</button></span>
+  </div>
+</div>
+
+<input type="file" id="importFile" accept="application/json">
+
+<!-- ===================== MODAL ===================== -->
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <div class="modal-head"><h2 id="modalTitle">Nova ação</h2><button class="modal-close" id="modalClose">&times;</button></div>
+    <form id="actionForm">
+      <div class="modal-body">
+        <div class="field full"><label for="f_titulo">Identificação da ação</label><input type="text" id="f_titulo" placeholder="Ex.: Instalar guarda-corpo na plataforma 3" required></div>
+        <div class="field full"><label for="f_descricao">Descrição da ação</label><textarea id="f_descricao" placeholder="Detalhe o que precisa ser feito"></textarea></div>
+        <div class="field"><label for="f_responsavel">Responsável</label><input type="text" id="f_responsavel" placeholder="Nome do responsável" required></div>
+        <div class="field"><label for="f_inicio">Data de início</label><input type="date" id="f_inicio"></div>
+        <div class="field"><label for="f_prazo">Prazo</label><input type="date" id="f_prazo"></div>
+        <div class="field"><label for="f_conclusao">Data de conclusão</label><input type="date" id="f_conclusao"></div>
+        <div class="field full"><label>Status</label><div class="status-toggle"><label><input type="radio" name="f_status" value="Em andamento" checked><span>Em andamento</span></label><label><input type="radio" name="f_status" value="Concluído"><span>Concluído</span></label></div></div>
+        <div class="field full"><label for="f_comentario">Comentário</label><textarea id="f_comentario" placeholder="Observações sobre a tratativa"></textarea></div>
+      </div>
+      <div class="modal-foot"><button type="button" class="btn btn-ghost" id="btnDelete" style="display:none;margin-right:auto;">Excluir ação</button><button type="button" class="btn btn-ghost" id="btnCancel">Cancelar</button><button type="submit" class="btn btn-primary" id="btnSaveAction">Salvar ação</button></div>
+    </form>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+  "use strict";
+
+  // Configuração do Supabase. A chave publishable/anon pode ficar no frontend;
+  // a segurança das operações é garantida pelas políticas RLS do banco.
+  const SUPABASE_URL = "https://fpqxwdzcvmbcnvefgiyg.supabase.co";
+  const SUPABASE_ANON_KEY = "sb_publishable__rUxB5w7GiSTrpTkMLcjiw_cxg1BC4A";
+  const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+  let actions = [];
+  let editingId = null;
+  let currentUser = null;
+  let isAdmin = false;
+  let kpiSelected = null;
+  let dataLoaded = false;
+
+  // Data local (não UTC), evitando diferença de dia em determinados fusos.
+  function localDateString(date=new Date()){
+    const y=date.getFullYear(),m=String(date.getMonth()+1).padStart(2,"0"),d=String(date.getDate()).padStart(2,"0");
+    return `${y}-${m}-${d}`;
+  }
+  const todayStr = localDateString();
+
+  function fmtDate(d){if(!d)return "—";const [y,m,day]=String(d).slice(0,10).split("-");return `${day}/${m}/${y}`;}
+  function isOverdue(a){return a.status==="Em andamento"&&a.prazo&&a.prazo<todayStr;}
+  function isOnTime(a){return a.status==="Concluído"&&a.prazo&&a.conclusao&&a.conclusao<=a.prazo;}
+  function pct(n,total){return total?Math.round(n/total*100)+"%":"0%";}
+  function escapeHtml(str){if(str===null||str===undefined)return "";const div=document.createElement("div");div.textContent=String(str);return div.innerHTML;}
+  function cleanDate(value){return value||null;}
+  function showMessage(id,message,isError=false){const el=document.getElementById(id);el.textContent=message;el.classList.remove("hidden");el.style.color=isError?"var(--red)":"var(--ink-soft)";}
+  function hideMessage(id){document.getElementById(id).classList.add("hidden");}
+  function setBusy(button,busy,label){button.disabled=busy;button.textContent=busy?"Aguarde…":label;}
+
+  async function loadActions(){
+    const {data,error}=await supabaseClient.from("plano_acoes").select("*").order("id",{ascending:true});
+    if(error)throw error;
+    actions=(data||[]).map(a=>({...a,inicio:a.inicio||"",prazo:a.prazo||"",conclusao:a.conclusao||"",descricao:a.descricao||"",comentario:a.comentario||"",responsavel:a.responsavel||""}));
+    dataLoaded=true;
+    renderLancamento();
+    renderIndicadores();
+  }
+
+  async function verifyAdmin(user){
+    if(!user)return false;
+    const {data,error}=await supabaseClient.from("plano_acoes_admins").select("user_id").eq("user_id",user.id).maybeSingle();
+    if(error)throw error;
+    return !!data;
+  }
+
+  function updateAccessUI(){
+    document.getElementById("authPanel").classList.toggle("hidden",isAdmin);
+    document.getElementById("adminContent").classList.toggle("hidden",!isAdmin);
+    document.getElementById("adminDataTools").classList.toggle("hidden",!isAdmin);
+    document.getElementById("signedInUser").textContent=currentUser?.email||"";
+    if(!isAdmin){closeModal();document.getElementById("adminDataTools").classList.add("hidden");}
+  }
+
+  async function handleSession(session){
+    currentUser=session?.user||null;
+    isAdmin=false;
+    if(currentUser){
+      try{isAdmin=await verifyAdmin(currentUser);}
+      catch(error){console.error(error);showMessage("loginMessage","Não foi possível validar as permissões. Verifique a conexão e tente novamente.",true);}
+      if(currentUser&&!isAdmin){
+        await supabaseClient.auth.signOut();
+        currentUser=null;
+        showMessage("loginMessage","Este usuário não possui permissão administrativa.",true);
+      }
+    }
+    updateAccessUI();
+    if(isAdmin){
+      hideMessage("loginMessage");
+      try{await loadActions();showMessage("launchMessage","Dados sincronizados com o Supabase.");}
+      catch(error){console.error(error);showMessage("launchMessage","Não foi possível carregar as ações: "+error.message,true);}
+    }
+  }
+
+  // Navegação: indicadores são públicos; lançamento exige sessão administrativa.
+  document.querySelectorAll("nav.tabs button").forEach(btn=>{
+    btn.addEventListener("click",()=>{
+      document.querySelectorAll("nav.tabs button").forEach(b=>b.classList.remove("active"));
+      btn.classList.add("active");
+      document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
+      document.getElementById("view-"+btn.dataset.tab).classList.add("active");
+      if(btn.dataset.tab==="indicadores")renderIndicadores();
+    });
+  });
+
+  function renderLancamento(){
+    if(!isAdmin)return;
+    const q=document.getElementById("searchInput").value.trim().toLowerCase();
+    const list=actions.filter(a=>!q||(String(a.titulo||"")+" "+String(a.descricao||"")+" "+String(a.responsavel||"")).toLowerCase().includes(q)).sort((a,b)=>a.id-b.id);
+    const body=document.getElementById("tableBody"),empty=document.getElementById("emptyState");
+    body.innerHTML="";
+    empty.style.display=list.length?"none":"block";
+    list.forEach(a=>{
+      const tr=document.createElement("tr");if(isOverdue(a))tr.classList.add("is-overdue");
+      const statusPill=a.status==="Concluído"?`<span class="pill concluido">Concluído</span>`+(a.conclusao&&!isOnTime(a)?`<span class="pill-sub">com atraso</span>`:""):`<span class="pill andamento">Em andamento</span>`+(isOverdue(a)?`<span class="pill-sub">atrasada</span>`:"");
+      tr.innerHTML=`<td><span class="id-badge">#${String(a.id).padStart(3,"0")}</span></td><td class="titulo-cell">${escapeHtml(a.titulo)}</td><td>${fmtDate(a.inicio)}</td><td class="desc-cell">${escapeHtml(a.descricao)||'<span class="muted">—</span>'}</td><td>${escapeHtml(a.responsavel)}</td><td>${fmtDate(a.prazo)}</td><td>${fmtDate(a.conclusao)}</td><td>${statusPill}</td><td class="comment-cell">${escapeHtml(a.comentario)||'<span class="muted">—</span>'}</td><td class="actions-cell"><button class="btn btn-ghost btn-sm" data-edit="${a.id}">Editar</button></td>`;
+      body.appendChild(tr);
+    });
+    body.querySelectorAll("[data-edit]").forEach(b=>b.addEventListener("click",()=>openModal(Number(b.dataset.edit))));
+  }
+  document.getElementById("searchInput").addEventListener("input",renderLancamento);
+
+  const overlay=document.getElementById("overlay"),form=document.getElementById("actionForm");
+  function openModal(id){
+    if(!isAdmin)return;
+    editingId=id||null;
+    document.getElementById("modalTitle").textContent=id?"Editar ação":"Nova ação";
+    document.getElementById("btnDelete").style.display=id?"inline-flex":"none";
+    if(id){
+      const a=actions.find(x=>x.id===id);if(!a)return;
+      document.getElementById("f_titulo").value=a.titulo||"";
+      document.getElementById("f_descricao").value=a.descricao||"";
+      document.getElementById("f_responsavel").value=a.responsavel||"";
+      document.getElementById("f_inicio").value=a.inicio||"";
+      document.getElementById("f_prazo").value=a.prazo||"";
+      document.getElementById("f_conclusao").value=a.conclusao||"";
+      document.getElementById("f_comentario").value=a.comentario||"";
+      document.querySelector(`input[name="f_status"][value="${a.status}"]`).checked=true;
+    }else{form.reset();document.getElementById("f_inicio").value=todayStr;}
+    overlay.classList.add("active");
+  }
+  function closeModal(){overlay.classList.remove("active");editingId=null;}
+  document.getElementById("btnNewAction").addEventListener("click",()=>openModal(null));
+  document.getElementById("modalClose").addEventListener("click",closeModal);
+  document.getElementById("btnCancel").addEventListener("click",closeModal);
+  overlay.addEventListener("click",e=>{if(e.target===overlay)closeModal();});
+
+  form.addEventListener("submit",async e=>{
+    e.preventDefault();if(!isAdmin)return;
+    const saveButton=document.getElementById("btnSaveAction");
+    setBusy(saveButton,true,"Salvar ação");
+    const data={
+      titulo:document.getElementById("f_titulo").value.trim(),
+      descricao:document.getElementById("f_descricao").value.trim()||null,
+      responsavel:document.getElementById("f_responsavel").value.trim(),
+      inicio:cleanDate(document.getElementById("f_inicio").value),
+      prazo:cleanDate(document.getElementById("f_prazo").value),
+      conclusao:cleanDate(document.getElementById("f_conclusao").value),
+      status:document.querySelector('input[name="f_status"]:checked').value,
+      comentario:document.getElementById("f_comentario").value.trim()||null,
+      updated_at:new Date().toISOString()
+    };
+    try{
+      let result;
+      if(editingId)result=await supabaseClient.from("plano_acoes").update(data).eq("id",editingId);
+      else result=await supabaseClient.from("plano_acoes").insert(data);
+      if(result.error)throw result.error;
+      closeModal();await loadActions();showMessage("launchMessage","Ação salva e sincronizada com sucesso.");
+    }catch(error){console.error(error);alert("Não foi possível salvar a ação: "+error.message);}
+    finally{setBusy(saveButton,false,"Salvar ação");}
+  });
+
+  document.getElementById("btnDelete").addEventListener("click",async()=>{
+    if(!isAdmin||!editingId)return;
+    if(!confirm("Excluir esta ação? Essa operação não pode ser desfeita."))return;
+    const id=editingId;
+    try{
+      const {error}=await supabaseClient.from("plano_acoes").delete().eq("id",id);
+      if(error)throw error;
+      closeModal();await loadActions();showMessage("launchMessage","Ação excluída com sucesso.");
+    }catch(error){console.error(error);alert("Não foi possível excluir a ação: "+error.message);}
+  });
+
+  function getFiltered(){
+    const resp=document.getElementById("filterResponsavel").value,status=document.getElementById("filterStatus").value,inicioDe=document.getElementById("filterInicio").value,prazoAte=document.getElementById("filterPrazo").value;
+    return actions.filter(a=>{
+      if(resp&&a.responsavel!==resp)return false;if(status&&a.status!==status)return false;
+      if(inicioDe&&(!a.inicio||a.inicio<inicioDe))return false;if(prazoAte&&(!a.prazo||a.prazo>prazoAte))return false;
+      if(kpiSelected==="andamento"&&a.status!=="Em andamento")return false;
+      if(kpiSelected==="concluidas"&&a.status!=="Concluído")return false;
+      if(kpiSelected==="atraso"&&!isOverdue(a))return false;if(kpiSelected==="prazo"&&!isOnTime(a))return false;return true;
+    });
+  }
+  function populateResponsavelFilter(){
+    const sel=document.getElementById("filterResponsavel"),current=sel.value;
+    const names=[...new Set(actions.map(a=>a.responsavel).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"pt-BR"));
+    sel.innerHTML='<option value="">Todos</option>'+names.map(n=>`<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join("");
+    sel.value=names.includes(current)?current:"";
+  }
+  function renderIndicadores(){
+    populateResponsavelFilter();
+    const filtered=getFiltered(),total=filtered.length,andamento=filtered.filter(a=>a.status==="Em andamento").length,concluidas=filtered.filter(a=>a.status==="Concluído").length,atraso=filtered.filter(isOverdue).length,noPrazo=filtered.filter(isOnTime).length;
+    document.getElementById("kpiTotal").textContent=total;
+    document.getElementById("kpiAndamento").textContent=andamento;document.getElementById("kpiAndamentoPct").textContent=pct(andamento,total)+" do total";
+    document.getElementById("kpiConcluidas").textContent=concluidas;document.getElementById("kpiConcluidasPct").textContent=pct(concluidas,total)+" do total";
+    document.getElementById("kpiAtraso").textContent=atraso;document.getElementById("kpiAtrasoPct").textContent=pct(atraso,total)+" do total";
+    document.getElementById("kpiPrazo").textContent=noPrazo;document.getElementById("kpiPrazoPct").textContent=pct(noPrazo,total)+" do total";
+    document.querySelectorAll(".kpi-card").forEach(c=>c.classList.toggle("selected",c.dataset.kpi===kpiSelected));
+    document.getElementById("filterHint").textContent=kpiSelected?"clique novamente no indicador para limpar o recorte":"clique em um indicador acima para filtrar a lista";
+    const byResp={};filtered.forEach(a=>{const name=a.responsavel||"Não informado";byResp[name]=(byResp[name]||0)+1;});
+    const respEntries=Object.entries(byResp).sort((a,b)=>b[1]-a[1]),maxResp=respEntries.length?respEntries[0][1]:1;
+    document.getElementById("breakdownResp").innerHTML=respEntries.length?respEntries.map(([name,count])=>`<div class="bar-row"><span class="bar-label" title="${escapeHtml(name)}">${escapeHtml(name)}</span><div class="bar-track"><div class="bar-fill" style="width:${count/maxResp*100}%"></div></div><span class="bar-count">${count}</span></div>`).join(""):'<p class="muted" style="font-size:13px;">Sem dados para este recorte.</p>';
+    const statusEntries=[["Em andamento",andamento,"var(--amber)"],["Concluído",concluidas,"var(--green)"]],maxStatus=Math.max(andamento,concluidas,1);
+    document.getElementById("breakdownStatus").innerHTML=statusEntries.map(([name,count,color])=>`<div class="bar-row"><span class="bar-label">${name}</span><div class="bar-track"><div class="bar-fill" style="width:${count/maxStatus*100}%;background:${color};"></div></div><span class="bar-count">${count}</span></div>`).join("");
+    const body=document.getElementById("kpiTableBody"),empty=document.getElementById("kpiEmptyState");body.innerHTML="";empty.style.display=filtered.length?"none":"block";
+    [...filtered].sort((a,b)=>a.id-b.id).forEach(a=>{
+      const tr=document.createElement("tr");if(isOverdue(a))tr.classList.add("is-overdue");
+      const statusPill=a.status==="Concluído"?'<span class="pill concluido">Concluído</span>':'<span class="pill andamento">Em andamento</span>'+(isOverdue(a)?'<span class="pill-sub">atrasada</span>':"");
+      tr.innerHTML=`<td><span class="id-badge">#${String(a.id).padStart(3,"0")}</span></td><td class="titulo-cell">${escapeHtml(a.titulo)}</td><td>${escapeHtml(a.responsavel)}</td><td>${fmtDate(a.prazo)}</td><td>${fmtDate(a.conclusao)}</td><td>${statusPill}</td>`;body.appendChild(tr);
+    });
+  }
+  document.querySelectorAll(".kpi-card").forEach(card=>card.addEventListener("click",()=>{const key=card.dataset.kpi;kpiSelected=(kpiSelected===key||key==="total")?null:key;renderIndicadores();}));
+  ["filterResponsavel","filterStatus","filterInicio","filterPrazo"].forEach(id=>document.getElementById(id).addEventListener("change",renderIndicadores));
+  document.getElementById("btnClearFilters").addEventListener("click",()=>{
+    document.getElementById("filterResponsavel").value="";document.getElementById("filterStatus").value="";document.getElementById("filterInicio").value="";document.getElementById("filterPrazo").value="";kpiSelected=null;renderIndicadores();
+  });
+
+  // Exportação e importação: disponíveis somente para a sessão administrativa.
+  document.getElementById("btnExport").addEventListener("click",()=>{
+    if(!isAdmin)return;
+    const blob=new Blob([JSON.stringify(actions,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");
+    a.href=url;a.download="plano_de_acoes_"+todayStr+".json";a.click();URL.revokeObjectURL(url);
+  });
+  document.getElementById("btnImport").addEventListener("click",()=>{if(isAdmin)document.getElementById("importFile").click();});
+  document.getElementById("importFile").addEventListener("change",async e=>{
+    const file=e.target.files[0];if(!file)return;e.target.value="";
+    if(!isAdmin){alert("Acesso administrativo necessário.");return;}
+    try{
+      const parsed=JSON.parse(await file.text());
+      if(!Array.isArray(parsed))throw new Error("O arquivo precisa conter uma lista de ações.");
+      if(!parsed.length){alert("O arquivo não contém ações.");return;}
+      const rows=parsed.map((a,index)=>{
+        const id=Number(a.id);
+        if(!Number.isInteger(id)||id<1)throw new Error(`Registro ${index+1}: ID inválido.`);
+        if(!String(a.titulo||"").trim()||!String(a.responsavel||"").trim())throw new Error(`Registro ${index+1}: identificação e responsável são obrigatórios.`);
+        const status=a.status||"Em andamento";
+        if(!["Em andamento","Concluído"].includes(status))throw new Error(`Registro ${index+1}: status inválido.`);
+        return {id,titulo:String(a.titulo).trim(),descricao:a.descricao||null,responsavel:String(a.responsavel).trim(),inicio:cleanDate(a.inicio),prazo:cleanDate(a.prazo),conclusao:cleanDate(a.conclusao),status,comentario:a.comentario||null,updated_at:new Date().toISOString()};
+      });
+      const uniqueIds=new Set(rows.map(r=>r.id));if(uniqueIds.size!==rows.length)throw new Error("O arquivo contém IDs repetidos.");
+      if(!confirm(`Serão importadas ${rows.length} ações. Registros com o mesmo ID serão atualizados e novos IDs serão incluídos. Os demais registros do banco não serão apagados. Deseja continuar?`))return;
+      const {error}=await supabaseClient.from("plano_acoes").upsert(rows,{onConflict:"id"});
+      if(error)throw error;
+      await loadActions();showMessage("launchMessage",`${rows.length} ações importadas e sincronizadas. Os registros que não constavam no arquivo foram preservados.`);
+      alert("Importação concluída com sucesso.");
+    }catch(error){console.error(error);alert("Não foi possível importar o arquivo: "+error.message);}
+  });
+
+  // Login / logout
+  document.getElementById("loginForm").addEventListener("submit",async e=>{
+    e.preventDefault();const button=document.getElementById("loginButton"),email=document.getElementById("loginEmail").value.trim(),password=document.getElementById("loginPassword").value;
+    setBusy(button,true,"Entrar");hideMessage("loginMessage");
+    try{
+      const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});
+      if(error)throw error;
+      await handleSession(data.session);
+      if(!isAdmin)throw new Error("Este usuário não possui permissão administrativa.");
+    }catch(error){console.error(error);showMessage("loginMessage",error.message||"Falha ao entrar. Confira e-mail e senha.",true);}
+    finally{setBusy(button,false,"Entrar");document.getElementById("loginPassword").value="";}
+  });
+  document.getElementById("btnLogout").addEventListener("click",async()=>{
+    const {error}=await supabaseClient.auth.signOut();
+    if(error){alert("Não foi possível sair: "+error.message);return;}
+    currentUser=null;isAdmin=false;updateAccessUI();actions=[];renderIndicadores();showMessage("loginMessage","Sessão encerrada.");
+  });
+
+  // Consulta pública dos indicadores: não exige login.
+  async function initialize(){
+    try{
+      await loadActions();
+      hideMessage("indicatorMessage");
+    }catch(error){
+      console.error(error);
+      showMessage("indicatorMessage","Não foi possível carregar os indicadores. Verifique a conexão e as permissões de leitura pública do Supabase.",true);
+    }
+    const {data:{session}}=await supabaseClient.auth.getSession();
+    await handleSession(session);
+  }
+
+  renderIndicadores();
+  initialize();
+})();
+</script>
+</body>
+</html>
